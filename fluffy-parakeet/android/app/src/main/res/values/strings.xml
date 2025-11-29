@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Misinfo Overlay</string>
+    <string name="notification_title">Game Mode overlay active</string>
+    <string name="notification_body">Tap to manage overlay or stop capturing.</string>
+    <string name="notification_channel_name">Overlay Capture Service</string>
+    <string name="notification_channel_description">Notifies users that screen overlays & captures are running.</string>
+    <string name="overlay_permission_required">Enable \"Display over other apps\" to continue.</string>
+</resources>

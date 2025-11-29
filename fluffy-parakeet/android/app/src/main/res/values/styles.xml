@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MisinfoOverlay" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:colorAccent">@android:color/holo_purple</item>
+    </style>
+
+    <style name="Theme.MisinfoOverlay.Projection" parent="@style/Theme.MisinfoOverlay">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+    </style>
+</resources>
