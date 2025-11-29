@@ -1,0 +1,56 @@
+version: "3.9"
+services:
+  api:
+    build: ./glowing-journey
+    env_file: ./glowing-journey/.env
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+      - redis
+      - chroma
+
+  worker:
+    build: ./glowing-journey
+    env_file: ./glowing-journey/.env
+    command: ["celery", "-A", "app.tasks", "worker", "-l", "info"]
+    depends_on:
+      - api
+      - redis
+      - db
+
+  beat:
+    build: ./glowing-journey
+    env_file: ./glowing-journey/.env
+    command: ["celery", "-A", "app.tasks", "beat", "-l", "info"]
+    depends_on:
+      - worker
+
+  db:
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_USER: agentic
+      POSTGRES_PASSWORD: agentic
+      POSTGRES_DB: agentic
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+
+  chroma:
+    image: chromadb/chroma:latest
+    environment:
+      - IS_PERSISTENT=TRUE
+    volumes:
+      - chroma_data:/chroma/chroma
+
+volumes:
+  pgdata:
+  chroma_data:

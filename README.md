@@ -15,6 +15,42 @@ This workspace contains three related components for an agentic misinformation r
 **Quickstart (local, high-level)**
 Prerequisites: Node.js (14+), Yarn or npm, Python 3.11, Docker (optional for services), Android SDK for the native module.
 
+### 1. Full App Setup (Automated)
+We have provided scripts and configuration to connect the pieces easily.
+
+**Step A: Backend**
+Start the entire backend stack (API, DB, Redis, Worker) using Docker Compose from the root:
+```bash
+docker compose up --build
+```
+The API will be available at `http://localhost:8000`.
+
+**Step B: Android App Integration**
+The `cuddly-goggles` project requires the Android native module from `fluffy-parakeet`.
+1. Ensure you have generated the Android project in `cuddly-goggles` (if not already present):
+   ```bash
+   cd cuddly-goggles
+   # If android/ folder is missing:
+   npx react-native upgrade
+   ```
+2. Run the integration script from the root:
+   ```bash
+   ./setup_full_app.sh
+   ```
+3. Follow the **Manual Steps** printed by the script (editing `AndroidManifest.xml` and `MainApplication.kt`).
+
+**Step C: Run the App**
+```bash
+cd cuddly-goggles
+yarn install
+yarn android
+```
+The app is pre-configured to connect to `http://10.0.2.2:8000` (Android emulator's localhost) to talk to the backend.
+
+---
+
+**Manual Setup (if not using scripts)**
+
 - Start the backend (recommended via virtualenv or Docker):
   - Copy `.env.example` to `.env` inside `glowing-journey/` and configure secrets.
   - Install deps and run migrations:
